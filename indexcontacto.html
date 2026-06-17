@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto | IRON FORGE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .contacto-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contacto-hero {
+      padding: 180px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .contacto-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 25% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 75% 70%, rgba(255, 0, 229, 0.06) 0%, transparent 60%);
+    }
+
+    .contacto-hero * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contacto-hero .section-title {
+      font-size: 3.5rem;
+    }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start;
+      padding-bottom: 120px;
+    }
+
+    .contacto-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contacto-info-card {
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .contacto-info-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .contacto-info-card i {
+      font-size: 1.2rem;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .contacto-info-card h4 {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .contacto-info-card p {
+      font-size: 0.85rem;
+      color: var(--gray-400);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .contacto-form {
+      padding: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .contacto-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .contacto-form .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contacto-form .form-group label {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+    }
+
+    .contacto-form .form-group label .required {
+      color: var(--magenta);
+    }
+
+    .contacto-form .form-group input,
+    .contacto-form .form-group select,
+    .contacto-form .form-group textarea {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      font-family: var(--font);
+      font-size: 0.85rem;
+      color: var(--white);
+      outline: none;
+      transition: border var(--transition);
+    }
+
+    .contacto-form .form-group input:focus,
+    .contacto-form .form-group select:focus,
+    .contacto-form .form-group textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.05);
+    }
+
+    .contacto-form .form-group input::placeholder,
+    .contacto-form .form-group textarea::placeholder {
+      color: var(--gray-600);
+    }
+
+    .contacto-form .form-group select {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23505060' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    .contacto-form .form-group select option {
+      background: var(--bg-card);
+      color: var(--white);
+    }
+
+    .contacto-form .form-group textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .contacto-form .horarios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .contacto-form .horario-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 0.75rem;
+      color: var(--gray-200);
+      font-family: var(--font-display);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .contacto-form .horario-option:hover {
+      border-color: var(--cyan);
+    }
+
+    .contacto-form .horario-option input {
+      display: none;
+    }
+
+    .contacto-form .horario-option input:checked + span {
+      color: var(--cyan);
+    }
+
+    .contacto-form .horario-option:has(input:checked) {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.05);
+    }
+
+    .contacto-form .horario-option span {
+      transition: color var(--transition);
+    }
+
+    @media (max-width: 768px) {
+      .contacto-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .contacto-hero .section-title {
+        font-size: 2.2rem;
+      }
+      .contacto-form .form-row {
+        grid-template-columns: 1fr;
+      }
+      .contacto-form .horarios-grid {
+        grid-template-columns: 1fr;
+      }
+      .contacto-form {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contacto-page">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar scrolled" id="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">IRON <span>FORGE</span></a>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link"><i class="fas fa-arrow-left"></i> Volver al inicio</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="contacto-hero">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Contacto</span>
+          <h1 class="section-title">Empezá tu <span class="gradient-text">transformación</span></h1>
+          <p class="section-sub">
+            Completá el formulario y te contactamos para darte una sesión de prueba gratuita.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTENT ===== -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="contacto-grid">
+
+          <!-- INFO -->
+          <div class="contacto-info reveal">
+            <div class="contacto-info-card">
+              <i class="fas fa-map-marker-alt"></i>
+              <h4>Ubicación</h4>
+              <p>Av. Corrientes 2547, CABA<br/>Argentina</p>
+            </div>
+            <div class="contacto-info-card">
+              <i class="fas fa-phone-alt"></i>
+              <h4>Teléfono</h4>
+              <p>+54 11 5555-6789</p>
+            </div>
+            <div class="contacto-info-card">
+              <i class="fas fa-envelope"></i>
+              <h4>Email</h4>
+              <p>info@ironforge.com.ar</p>
+            </div>
+            <div class="contacto-info-card">
+              <i class="fas fa-clock"></i>
+              <h4>Horarios</h4>
+              <p>Lun - Vie: 6:00 - 23:00<br/>Sáb: 8:00 - 20:00<br/>Dom: 9:00 - 14:00</p>
+            </div>
+          </div>
+
+          <!-- FORM -->
+          <form class="contacto-form reveal" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nombre <span class="required">*</span></label>
+                <input type="text" id="name" placeholder="Tu nombre completo" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" placeholder="tu@email.com" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Teléfono <span class="required">*</span></label>
+                <input type="tel" id="phone" placeholder="+54 11 5555-5555" required />
+              </div>
+              <div class="form-group">
+                <label for="age">Edad</label>
+                <input type="number" id="age" placeholder="Tu edad" min="12" max="120" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rut">RUT <span class="required">*</span></label>
+              <input type="text" id="rut" placeholder="12.345.678-9" required />
+            </div>
+
+            <div class="form-group">
+              <label for="plan">Plan de interés <span class="required">*</span></label>
+              <select id="plan" required>
+                <option value="" disabled selected>Seleccioná un plan</option>
+                <option value="basico">Básico - $19/mes</option>
+                <option value="premium">Premium - $49/mes</option>
+                <option value="elite">Élite - $99/mes</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Horario preferido</label>
+              <div class="horarios-grid">
+                <label class="horario-option">
+                  <input type="checkbox" name="horario" value="manana" />
+                  <span>06:00 - 09:00</span>
+                </label>
+                <label class="horario-option">
+                  <input type="checkbox" name="horario" value="mediodia" />
+                  <span>09:00 - 12:00</span>
+                </label>
+                <label class="horario-option">
+                  <input type="checkbox" name="horario" value="tarde" />
+                  <span>12:00 - 17:00</span>
+                </label>
+                <label class="horario-option">
+                  <input type="checkbox" name="horario" value="tarde2" />
+                  <span>17:00 - 20:00</span>
+                </label>
+                <label class="horario-option">
+                  <input type="checkbox" name="horario" value="noche" />
+                  <span>20:00 - 23:00</span>
+                </label>
+                <label class="horario-option">
+                  <input type="checkbox" name="horario" value="24h" />
+                  <span>24/7</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensaje</label>
+              <textarea id="message" placeholder="Contanos en qué plan estás interesado, tus objetivos, horarios disponibles..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">
+              <i class="fas fa-paper-plane"></i> Enviar Mensaje
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" style="margin-top: auto;">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; 2026 IRON FORGE. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ===== SCROLL REVEAL =====
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      // ===== FORM SUBMIT =====
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector('.btn-submit');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = 'Enviando... <i class="fas fa-spinner fa-spin"></i>';
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+          submitBtn.innerHTML = '¡Mensaje enviado! <i class="fas fa-check"></i>';
+          submitBtn.style.background = 'linear-gradient(135deg, #00f0ff, #ff00e5)';
+
+          setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.style.background = '';
+            submitBtn.disabled = false;
+            form.reset();
+          }, 3000);
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
